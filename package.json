@@ -1,23 +1,22 @@
 {
   "name": "photolibrary",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "description": "Script to organize photos by date taken",
+  "type": "module",
   "bin": {
     "ptl": "./bin/ptl.js"
+  },
+  "engines": {
+    "node": ">=24"
   },
   "author": "erblack",
   "license": "ISC",
   "dependencies": {
-    "commander": "^6.2.1",
-    "exif": "^0.6.0",
-    "image-size": "^1.0.1",
-    "piexifjs": "^1.0.6"
+    "commander": "^14.0.3",
+    "exifr": "^7.1.3",
+    "image-size": "^2.0.2"
   },
   "devDependencies": {
-    "prettier": "^2.5.1"
+    "prettier": "^3.8.1"
   }
 }

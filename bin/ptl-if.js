@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 
-const commander = require('commander');
-const instafuck = require('../lib/instafuck');
+import { program } from 'commander';
+import pkg from '../package.json' with { type: 'json' };
+import instafuck from '../lib/instafuck.js';
 
-commander
-    .version(require('../package').version)
-    .usage('[options] <paths...>')
+program
+    .version(pkg.version)
     .description('Fuck instagram')
-    .option('-d --dry-run [dryRun]', 'Log only', Boolean)
-    .parse(process.argv);
+    .argument('<paths...>')
+    .option('-d, --dry-run', 'Log only')
+    .action((paths, options) => {
+        instafuck(paths, options.dryRun);
+    });
 
-if (commander.args[0]) {
-    instafuck(commander.args, commander.dryRun);
-}
+program.parse();

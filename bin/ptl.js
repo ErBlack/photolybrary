@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 
-const commander = require('commander');
-const pkg = require('../package');
+import { program } from 'commander';
+import pkg from '../package.json' with { type: 'json' };
 
-commander
+program
     .version(pkg.version)
     .command('rename', 'Rename images')
     .command('if', 'Rename images');
 
-commander.parse(process.argv);
+program.parse();

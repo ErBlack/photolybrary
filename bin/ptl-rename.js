@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 
-const commander = require('commander');
-const rename = require('../lib/rename');
+import { program } from 'commander';
+import pkg from '../package.json' with { type: 'json' };
+import rename from '../lib/rename.js';
 
-commander
-    .version(require('../package').version)
-    .usage('[options] <paths...>')
+program
+    .version(pkg.version)
     .description('Rename images')
-    .option('-d --dry-run [dryRun]', 'Log only', Boolean)
-    .parse(process.argv);
+    .argument('<paths...>')
+    .option('-d, --dry-run', 'Log only')
+    .action((paths, options) => {
+        rename(paths, options.dryRun);
+    });
 
-if (commander.args) {
-    rename(commander.args, commander.dryRun);
-}
+program.parse();
